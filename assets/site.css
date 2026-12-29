@@ -23,10 +23,21 @@ a{color:inherit}
 /* First screen: nine boxes */
 .open{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column}
 .top{background:var(--black);color:var(--cream);border-bottom:8px solid var(--cream);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 20px}
-.logo img{width:210px;height:auto}
-nav{display:flex;gap:28px;font-weight:700}
-nav a{padding:10px 0}
-nav a:hover{color:var(--papaya)}
+.logo img{width:clamp(200px,19vw,270px);height:auto}
+.menu-btn{background:var(--papaya);color:var(--black);border:0;display:flex;align-items:center;gap:14px;min-height:52px;padding:0 20px;font:900 18px/1 Archivo,Arial,sans-serif;font-stretch:125%;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.menu-btn:hover{background:var(--cream)}
+.bars{width:26px;height:20px;background:linear-gradient(currentColor,currentColor) 0 0/100% 4px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 4px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 4px no-repeat}
+.menu .bars{height:26px;background:linear-gradient(currentColor,currentColor) center/100% 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 100% no-repeat;transform:rotate(45deg)}
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--cream);color:var(--black);overflow-y:auto}
+.menu[open]{display:flex;flex-direction:column}
+.menu .boxes{flex:1;padding:0 8px 8px;grid-auto-rows:minmax(110px,1fr)}
+.menu .boxes a{font-size:clamp(34px,5vw,84px);padding:clamp(16px,2vw,28px);animation:boxin .32s cubic-bezier(.3,1.2,.5,1) backwards}
+.menu .boxes a:nth-child(2),.menu .boxes a:nth-child(4){animation-delay:50ms}
+.menu .boxes a:nth-child(3),.menu .boxes a:nth-child(5){animation-delay:100ms}
+.menu .boxes a:nth-child(6){animation-delay:150ms}
+.boxes [aria-current]{background:var(--blue)}
+@keyframes boxin{from{transform:perspective(900px) rotateX(-75deg);opacity:0}}
+html:has(.menu[open]){overflow:hidden}
 .top :focus-visible,.bar :focus-visible{outline-color:var(--papaya)}
 .grid{flex:1;min-height:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px;padding:0 8px}
 .cell{position:relative;perspective:1400px;cursor:pointer}
@@ -123,16 +134,15 @@ dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .foot{background:var(--cream);padding:8px 8px 0;display:grid;grid-template-columns:2fr 3fr;gap:8px;border-top:0}
 .flogo{background:var(--black);display:flex;align-items:center;justify-content:center;padding:32px clamp(20px,3vw,48px)}
 .flogo img{width:100%;height:auto}
-.foot nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.foot nav a{position:relative;min-height:clamp(120px,12vw,180px);background:var(--black);color:var(--cream);padding:18px;display:flex;align-items:flex-end;text-decoration:none;font-weight:900;font-stretch:62%;font-size:clamp(26px,3vw,46px);line-height:.86;text-transform:uppercase}
-.foot nav a:hover,.foot nav .hot{background:var(--papaya);color:var(--black)}
-.foot nav .hot:hover{background:var(--blue);color:var(--cream)}
-.foot nav a:hover .plus,.foot nav .hot .plus{color:currentColor}
-.foot :focus-visible{outline-color:var(--blue);outline-offset:-10px;outline-width:6px}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.boxes a{position:relative;min-height:clamp(120px,12vw,180px);background:var(--black);color:var(--cream);padding:18px;display:flex;align-items:flex-end;text-decoration:none;font-weight:900;font-stretch:62%;font-size:clamp(26px,3vw,46px);line-height:.86;text-transform:uppercase}
+.boxes a:hover,.boxes .hot{background:var(--papaya);color:var(--black)}
+.boxes .hot:hover{background:var(--blue);color:var(--cream)}
+.boxes a:hover .plus,.boxes .hot .plus{color:currentColor}
+.boxes :focus-visible,.foot :focus-visible{outline-color:var(--blue);outline-offset:-10px;outline-width:6px}
 .foot p{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 12px 18px;font-weight:700;font-size:17px}
 
 /* About, privacy and client sign in */
-.page nav [aria-current]{color:var(--papaya)}
 .rays{background:url(rays.svg) center bottom/cover}
 .hero{padding:88px 4%;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
 .hero h1,.enter h1{font-size:clamp(56px,9.4vw,140px);max-width:9.5em;text-wrap:balance}
@@ -165,8 +175,10 @@ dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .small{font-size:16px}
 
 @media (max-width:760px){
-  .open nav{display:none}
-  .logo img{width:200px}
+  .logo img{width:205px}
+  .menu-btn{min-height:48px;padding:0 14px;font-size:15px;gap:10px}
+  .menu .bars{height:22px}
+  .bars{width:22px;height:18px}
   .bar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .say{width:100%}
   .now{display:block;min-height:74px}
@@ -180,11 +192,8 @@ dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
   .ticker>div{font-size:26px}
   .sec{padding:64px 5%}
   .foot{grid-template-columns:minmax(0,1fr)}
-  .foot nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot nav a{min-height:112px;padding:14px;font-size:30px}
-  .page .top nav a:not(:nth-child(n+3)){display:none}
-  .page .top nav{gap:18px}
-  .page .logo img{width:170px}
   .hero,.enter,.split,.cta{padding:56px 5%}
   .split,.enter{grid-template-columns:minmax(0,1fr)}
   .talk{box-shadow:8px 8px 0 var(--black)}
@@ -194,13 +203,14 @@ dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
   .picks button{min-height:54px;padding:10px 14px}
 }
 @media (max-width:380px){
+  .menu .boxes a{font-size:27px;padding:14px 10px}
+  .logo img{width:160px}
   .bar{padding:14px 12px}
   .acts{gap:8px}
   .acts .btn{font-size:11.5px;padding:15px 7px}
   .plus{right:8px;top:8px;width:14px;height:14px}
-  .page .logo img{width:132px}
-  .page .top{padding:14px 12px;gap:10px}
-  .page .top nav{gap:12px;font-size:16px}
+  .logo img{width:168px}
+  .top{padding:12px;gap:10px}
   .foot nav a{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){

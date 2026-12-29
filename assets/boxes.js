@@ -49,11 +49,4 @@
     hover = -1;
     draw(true);
   });
-
-  // PREVIEW: the form is not connected to email yet.
-  $('form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    $('note').textContent = "That looks right, but nothing was sent. The form isn't connected yet.";
-    $('note').scrollIntoView({ block: 'center' });
-  });
 })();

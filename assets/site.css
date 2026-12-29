@@ -81,11 +81,44 @@ html:not(.js) #count,html:not(.js) #all{display:none}
 .proof h2{color:var(--cream)}
 .contact{background:url(rays.svg) center bottom/cover;padding:96px 4%;display:flex;flex-direction:column;align-items:center;gap:40px}
 .contact h2{background:var(--black);color:var(--cream);font-size:clamp(48px,10vw,150px);text-align:center;padding:.16em .2em .1em}
-form{width:min(100%,620px);background:var(--cream);border:6px solid var(--black);box-shadow:14px 14px 0 var(--black);padding:28px;display:grid;gap:20px}
-label{display:grid;gap:8px;font-weight:700}
-input,textarea{width:100%;font:500 18px/1.4 Archivo,Arial,sans-serif;color:var(--black);background:#fff;border:4px solid var(--black);border-radius:0;padding:12px;resize:vertical}
-.note{background:var(--papaya);padding:12px 14px;font-weight:700;font-size:16px}
-form .btn{justify-self:start}
+
+/* The contact conversation */
+.talk{width:min(100%,880px);background:var(--cream);border:6px solid var(--black);box-shadow:14px 14px 0 var(--black);scroll-margin-top:16px}
+.tbar{background:var(--black);color:var(--cream);display:flex;align-items:center;gap:18px;min-height:56px;padding:4px 20px;font-weight:700;font-size:17px}
+.steps{display:flex;gap:6px}
+.steps b{width:16px;height:16px;border:3px solid var(--cream)}
+.steps .on{background:var(--papaya);border-color:var(--papaya)}
+.steps .here{background:var(--cream)}
+.tbar .prev{margin-left:auto}
+.prev,.way{background:none;border:0;padding:12px 0;font:700 17px/1.2 Archivo,Arial,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.prev:hover{color:var(--papaya)}
+.way:hover{color:var(--blue)}
+.tbar :focus-visible{outline-color:var(--papaya)}
+.tbody{padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.tbody h3{font-size:clamp(38px,5.4vw,64px);max-width:15em;text-wrap:balance;overflow-wrap:anywhere}
+.tbody h3:focus{outline:none}
+.you{background:var(--black);color:var(--cream);font-weight:700;padding:8px 14px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;max-height:7.6em;overflow-y:auto}
+.say-back,.hint{font-weight:600;font-size:20px;line-height:1.35}
+.hint{font-size:17px}
+.picks{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.picks button{min-height:68px;text-align:left;background:#fff;color:var(--black);border:4px solid var(--black);padding:12px 16px;font:700 18px/1.2 Archivo,Arial,sans-serif;cursor:pointer}
+.picks button:hover{background:var(--black);color:var(--cream)}
+.picks button[aria-pressed=true]{background:var(--papaya);color:var(--black);box-shadow:5px 5px 0 var(--black)}
+.talk form{width:100%;display:grid;gap:18px;justify-items:start}
+.talk form.one{grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+.two{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.talk label{width:100%;display:grid;gap:8px;font-weight:700}
+.talk input,.talk textarea{width:100%;font:500 18px/1.4 Archivo,Arial,sans-serif;color:var(--black);background:#fff;border:4px solid var(--black);border-radius:0;padding:12px 14px;resize:vertical}
+.talk ::placeholder{color:#5b564b;opacity:1}
+.err{font-weight:700;background:var(--black);color:var(--cream);padding:10px 14px}
+.err:empty{display:none}
+.talk dl{width:100%;margin:0;border:4px solid var(--black);background:#fff}
+.talk dl div{padding:14px 16px}
+.talk dl div+div{border-top:4px solid var(--black)}
+dt{font-weight:700;font-size:16px}
+dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.btn.go{border-color:var(--black);font-size:22px;padding:22px 30px;box-shadow:7px 7px 0 var(--black)}
+.btn.go:hover{background:var(--black);color:var(--cream)}
 footer{background:var(--black);color:var(--cream);padding:56px 4% 40px;display:grid;gap:32px}
 footer img{width:100%;height:auto}
 footer p{font-weight:600;font-size:17px}
@@ -105,7 +138,11 @@ footer p{font-weight:600;font-size:17px}
   .acts .btn{flex:1 0 auto;text-align:center;font-size:14px;padding:15px 12px}
   .ticker>div{font-size:26px}
   .sec{padding:64px 5%}
-  form{padding:20px;box-shadow:8px 8px 0 var(--black)}
+  .talk{box-shadow:8px 8px 0 var(--black)}
+  .tbar{padding:4px 14px;gap:12px;font-size:16px}
+  .tbody{padding:22px 16px}
+  .picks{gap:8px}
+  .picks button{min-height:54px;padding:10px 14px}
 }
 @media (max-width:380px){
   .bar{padding:14px 12px}

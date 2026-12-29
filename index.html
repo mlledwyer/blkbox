@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -118,19 +118,15 @@
 </section>
 <section class="contact" id="contact">
   <h2>What are you launching?</h2>
-  <form id="form">
-    <p class="note" id="note" role="status">Preview: this form isn't connected yet, so nothing gets sent.</p>
-    <label>Your name<input name="name" autocomplete="name" required></label>
-    <label>Email<input type="email" name="email" autocomplete="email" required></label>
-    <label>What's the plan?<textarea name="plan" rows="4" required></textarea></label>
-    <button class="btn dark">Tell us about it</button>
-  </form>
+  <!-- When mail is connected, fill in data-endpoint and data-sitekey. While they're empty, nothing is sent. -->
+  <div class="talk" id="talk" data-endpoint="" data-sitekey=""><div class="tbody"><p>The questions need JavaScript. Please turn it on and reload this page.</p></div></div>
 </section>
 </main>
 <footer>
   <img src="assets/logo-on-black.svg" alt="BLKBOX Lab" width="960" height="158">
   <p>© 2026 BLKBOX Lab</p>
 </footer>
-<script src="assets/boxes.js"></script>
+<script src="assets/boxes.js?v=2"></script>
+<script src="assets/talk.js?v=2"></script>
 </body>
 </html>

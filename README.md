@@ -2,7 +2,9 @@
 
 The BLKBOX Lab website: plain HTML, CSS and JavaScript, hosted on GitHub Pages. Anything on `main` is live.
 
-- `index.html`: the whole page
+- `index.html`: the home page
+- `about/`, `privacy/`: drafts, with blanks in [brackets]
+- `client/`: the client sign-in page. Preview only: nobody can sign in yet (`assets/door.js`)
 - `assets/site.css`: the look
 - `assets/boxes.js`: the nine flipping boxes
 - `assets/talk.js`: the five contact questions

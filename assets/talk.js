@@ -1,9 +1,9 @@
 // The contact conversation: five questions, one at a time, then a look-over before it's sent.
-// Until data-endpoint and data-sitekey are filled in on #talk (index.html), this is a preview: nothing is sent, and it says so.
+// Until the site key is filled in (keys.js), this is a preview: nothing is sent, and it says so.
 (function () {
   var box = document.getElementById('talk');
   if (!box) return;
-  var KEY = box.dataset.sitekey || '', ENDPOINT = KEY ? box.dataset.endpoint || '' : '';
+  var ON = window.BLKBOX || {}, KEY = ON.turnstile || '', ENDPOINT = KEY && ON.api ? ON.api + '/send' : '';
 
   var KINDS = [
     { pick: 'A product launch', re: /launch|product|release|drop/i, say: 'Love a launch.', ask: 'What is it, and who needs to want it?' },
